@@ -110,6 +110,42 @@
     padding-block: 6px 22px;
   }
 
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    padding: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding: 6px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .lang-btn[aria-pressed="true"] {
+    background: var(--passata);
+    color: var(--surface);
+  }
+
   header h1 {
     font-size: clamp(1.9rem, 7vw, 2.4rem);
     font-weight: 560;
@@ -548,43 +584,51 @@
 <body>
 
 <header>
-  <p class="eyebrow">Hausgemacht · selbst gerechnet</p>
-  <h1>Teig Rechner</h1>
+  <div class="header-row">
+    <div>
+      <p class="eyebrow" id="headerEyebrow">Hausgemacht · selbst gerechnet</p>
+      <h1 id="headerTitle">Teig Rechner</h1>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Sprache / Language">
+      <button type="button" class="lang-btn" id="langDeBtn" aria-pressed="true">DE</button>
+      <button type="button" class="lang-btn" id="langEnBtn" aria-pressed="false">EN</button>
+    </div>
+  </div>
 </header>
 
 <div class="tabs" role="tablist">
-  <button type="button" class="tab-btn" id="tabPizzaBtn" role="tab" aria-selected="true" aria-controls="panelPizza">🍕 Pizza</button>
-  <button type="button" class="tab-btn" id="tabBreadBtn" role="tab" aria-selected="false" aria-controls="panelBread">🍞 Weizenbrot</button>
-  <button type="button" class="tab-btn" id="tabRoggenBtn" role="tab" aria-selected="false" aria-controls="panelRoggen">🌾 Roggenbrot</button>
+  <button type="button" class="tab-btn" id="tabPizzaBtn" role="tab" aria-selected="true" aria-controls="panelPizza">🍕 <span id="tabPizzaLabel">Pizza</span></button>
+  <button type="button" class="tab-btn" id="tabBreadBtn" role="tab" aria-selected="false" aria-controls="panelBread">🍞 <span id="tabBreadLabel">Weizenbrot</span></button>
+  <button type="button" class="tab-btn" id="tabRoggenBtn" role="tab" aria-selected="false" aria-controls="panelRoggen">🌾 <span id="tabRoggenLabel">Roggenbrot</span></button>
 </div>
 
 <div id="panelPizza" role="tabpanel">
 
-<p class="panel-eyebrow">Biga · 50&nbsp;% Vorteig · reduzierter Trieb</p>
-<p class="panel-intro">Skaliert Mehl, Wasser, Hefe und Salz auf deine Pizzenanzahl, Teiglingsgröße und Mehlsorte um.</p>
+<p class="panel-eyebrow" id="pizzaEyebrow">Biga · 50&nbsp;% Vorteig · reduzierter Trieb</p>
+<p class="panel-intro" id="pizzaIntro">Skaliert Mehl, Wasser, Hefe und Salz auf deine Pizzenanzahl, Teiglingsgröße und Mehlsorte um.</p>
 
 <section class="hero" id="hero">
-  <p class="hero-label">Gesamtteig</p>
+  <p class="hero-label" id="totalDoughLabel1">Gesamtteig</p>
   <p class="hero-value" id="heroTotal">2525<span>g</span></p>
   <div class="hero-stats">
     <div class="hero-stat">
-      <div class="k">Hydration</div>
+      <div class="k" id="hydrationStatLabel1">Hydration</div>
       <div class="v" id="heroHydration">60,0 %</div>
     </div>
     <div class="hero-stat">
-      <div class="k">Teiglinge</div>
+      <div class="k" id="pizzaPiecesLabel">Teiglinge</div>
       <div class="v" id="heroBalls">9 × 275 g</div>
     </div>
   </div>
 </section>
 
 <section>
-  <h2 class="section-title">Einstellungen</h2>
+  <h2 class="section-title" id="settingsTitle1">Einstellungen</h2>
   <div class="card">
 
     <div class="field">
       <div class="field-row">
-        <span class="field-label">Anzahl Pizzen</span>
+        <span class="field-label" id="pizzaCountLabel">Anzahl Pizzen</span>
         <div class="stepper">
           <button type="button" id="pizzaMinus" aria-label="Weniger Pizzen">–</button>
           <span class="val" id="pizzaValue">9</span>
@@ -595,7 +639,7 @@
 
     <div class="field">
       <div class="field-row">
-        <span class="field-label">Gewicht pro Teigling</span>
+        <span class="field-label" id="pizzaWeightLabel">Gewicht pro Teigling</span>
         <div class="stepper">
           <button type="button" id="weightMinus" aria-label="Weniger Gramm">–</button>
           <span class="val" id="weightValue">275 g</span>
@@ -606,7 +650,7 @@
 
     <div class="field">
       <div class="field-row">
-        <span class="field-label">Protein-Gehalt Mehl</span>
+        <span class="field-label" id="proteinLabel">Protein-Gehalt Mehl</span>
         <span class="slider-value" id="proteinValue">11,0 %</span>
       </div>
       <input type="range" id="proteinSlider" min="8" max="16" step="0.5" value="11">
@@ -614,7 +658,7 @@
 
     <div class="field">
       <div class="field-row">
-        <span class="field-label">Hydration (Wassergehalt)</span>
+        <span class="field-label" id="hydrationFieldLabel">Hydration (Wassergehalt)</span>
         <span style="display:flex; align-items:center;">
           <button type="button" class="reset-btn" id="hydrationReset" aria-label="Auf Empfehlung zurücksetzen" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
@@ -630,60 +674,60 @@
 </section>
 
 <section>
-  <h2 class="section-title">Zubereitung</h2>
+  <h2 class="section-title" id="prepTitle1">Zubereitung</h2>
 
   <div class="step-card" style="--step-accent: var(--olive);">
     <div class="step-head">
       <span class="step-num">1</span>
-      <h3>Biga (Vorteig)</h3>
+      <h3 id="bigaStepTitle">Biga (Vorteig)</h3>
     </div>
-    <p class="step-timing">Am Vortag ansetzen und zugedeckt reifen lassen</p>
+    <p class="step-timing" id="bigaStepTiming">Am Vortag ansetzen und zugedeckt reifen lassen</p>
 
     <details class="instructions">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> Rezept / Anleitung</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> <span id="instructionsLabel1">Rezept / Anleitung</span></summary>
       <ol class="steps">
-        <li><span class="n">1.</span><span>Frischhefe im kalten Wasser auflösen, bis keine Klümpchen mehr zu sehen sind.</span></li>
-        <li><span class="n">2.</span><span>Mehl in eine luftdichte Box geben und die Hefe-Wasser-Mischung dazugießen.</span></li>
-        <li><span class="n">3.</span><span>Deckel schließen und kräftig schütteln, bis grobe, unregelmäßige Teigstücke entstehen – nicht verkneten, die Biga bleibt bewusst klumpig.</span></li>
-        <li><span class="n">4.</span><span>Mehlreste vom Deckel und Rand nach innen abstreifen, dann nochmal kurz schütteln, bis kein trockenes Mehl mehr übrig ist.</span></li>
-        <li><span class="n">5.</span><span>Fest verschlossen 12–18 Std. bei Raumtemperatur reifen lassen.</span></li>
+        <li><span class="n">1.</span><span id="bigaStep1">Frischhefe im kalten Wasser auflösen, bis keine Klümpchen mehr zu sehen sind.</span></li>
+        <li><span class="n">2.</span><span id="bigaStep2">Mehl in eine luftdichte Box geben und die Hefe-Wasser-Mischung dazugießen.</span></li>
+        <li><span class="n">3.</span><span id="bigaStep3">Deckel schließen und kräftig schütteln, bis grobe, unregelmäßige Teigstücke entstehen – nicht verkneten, die Biga bleibt bewusst klumpig.</span></li>
+        <li><span class="n">4.</span><span id="bigaStep4">Mehlreste vom Deckel und Rand nach innen abstreifen, dann nochmal kurz schütteln, bis kein trockenes Mehl mehr übrig ist.</span></li>
+        <li><span class="n">5.</span><span id="bigaStep5">Fest verschlossen 12–18 Std. bei Raumtemperatur reifen lassen.</span></li>
       </ol>
     </details>
 
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Pizzamehl</span><span class="amt" id="bigaFlour">776,0 g</span></div>
-      <div class="ingredient-row"><span>Wasser, kalt</span><span class="amt" id="bigaWater">349,2 g</span></div>
-      <div class="ingredient-row"><span>Frischhefe</span><span class="amt" id="bigaYeast">3,4 g</span></div>
+      <div class="ingredient-row"><span id="bigaFlourLabel">Pizzamehl</span><span class="amt" id="bigaFlour">776,0 g</span></div>
+      <div class="ingredient-row"><span id="bigaWaterLabel">Wasser, kalt</span><span class="amt" id="bigaWater">349,2 g</span></div>
+      <div class="ingredient-row"><span id="freshYeastLabel1">Frischhefe</span><span class="amt" id="bigaYeast">3,4 g</span></div>
     </div>
-    <div class="step-total"><span>Summe Biga</span><span class="amt" id="bigaTotal">1128,6 g</span></div>
+    <div class="step-total"><span id="sumBigaLabel">Summe Biga</span><span class="amt" id="bigaTotal">1128,6 g</span></div>
   </div>
 
   <div class="step-card" style="--step-accent: var(--basil);">
     <div class="step-head">
       <span class="step-num">2</span>
-      <h3>Hauptteig</h3>
+      <h3 id="mainStepTitle1">Hauptteig</h3>
     </div>
-    <p class="step-timing">Am Backtag mit der gereiften Biga verkneten</p>
+    <p class="step-timing" id="mainStepTiming">Am Backtag mit der gereiften Biga verkneten</p>
     <p class="step-timing" id="mainExtraBadge" style="color:var(--steel); font-weight:600;" hidden></p>
 
     <details class="instructions">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> Rezept / Anleitung</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> <span id="instructionsLabel2">Rezept / Anleitung</span></summary>
       <ol class="steps">
-        <li><span class="n">1.</span><span>Ca. 2 Std. vor dem Kneten die abgewogene Wassermenge in den Gefrierschrank stellen, bis sie eiskalt ist (nicht komplett gefrieren lassen).</span></li>
-        <li><span class="n">2.</span><span>Biga, Mehl und das eiskalte Wasser in die Knetschüssel geben und auf niedriger Stufe vermischen, bis kein trockenes Mehl mehr sichtbar ist.</span></li>
-        <li><span class="n">3.</span><span>Insgesamt 10–12 Minuten kneten. Nach den ersten 5 Minuten das Salz einrieseln lassen, dann auf gleicher Stufe weiterkneten.</span></li>
-        <li><span class="n">4.</span><span>Teigtemperatur im Blick behalten – sie sollte 23 °C nicht übersteigen. Wird der Teig zu warm, die Maschine eine Stufe niedriger stellen.</span></li>
-        <li><span class="n">5.</span><span>Fertig gekneteten Teig aus der Schüssel nehmen und luftdicht abgedeckt 15 Minuten ruhen lassen.</span></li>
-        <li><span class="n">6.</span><span>Teig in Portionen teilen und zu glatten Bällen schleifen.</span></li>
-        <li><span class="n">7.</span><span>Bälle abgedeckt 3 Std. bei Raumtemperatur gehen lassen, bis sie sichtbar aufgegangen sind.</span></li>
+        <li><span class="n">1.</span><span id="mainStep1">Ca. 2 Std. vor dem Kneten die abgewogene Wassermenge in den Gefrierschrank stellen, bis sie eiskalt ist (nicht komplett gefrieren lassen).</span></li>
+        <li><span class="n">2.</span><span id="mainStep2">Biga, Mehl und das eiskalte Wasser in die Knetschüssel geben und auf niedriger Stufe vermischen, bis kein trockenes Mehl mehr sichtbar ist.</span></li>
+        <li><span class="n">3.</span><span id="mainStep3">Insgesamt 10–12 Minuten kneten. Nach den ersten 5 Minuten das Salz einrieseln lassen, dann auf gleicher Stufe weiterkneten.</span></li>
+        <li><span class="n">4.</span><span id="mainStep4">Teigtemperatur im Blick behalten – sie sollte 23 °C nicht übersteigen. Wird der Teig zu warm, die Maschine eine Stufe niedriger stellen.</span></li>
+        <li><span class="n">5.</span><span id="mainStep5">Fertig gekneteten Teig aus der Schüssel nehmen und luftdicht abgedeckt 15 Minuten ruhen lassen.</span></li>
+        <li><span class="n">6.</span><span id="mainStep6">Teig in Portionen teilen und zu glatten Bällen schleifen.</span></li>
+        <li><span class="n">7.</span><span id="mainStep7">Bälle abgedeckt 3 Std. bei Raumtemperatur gehen lassen, bis sie sichtbar aufgegangen sind.</span></li>
       </ol>
     </details>
 
     <details class="instructions" style="--step-accent: var(--steel);">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">➕</span> Zusätzliche Pizzen ohne Vorteig</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">➕</span> <span id="extraTitle">Zusätzliche Pizzen ohne Vorteig</span></summary>
       <div class="field" style="margin-top:10px;">
         <div class="field-row">
-          <span class="field-label">Zusätzliche Pizzen</span>
+          <span class="field-label" id="extraCountLabel">Zusätzliche Pizzen</span>
           <div class="stepper">
             <button type="button" id="extraMinus" aria-label="Weniger zusätzliche Pizzen">–</button>
             <span class="val" id="extraValue">0</span>
@@ -691,16 +735,16 @@
           </div>
         </div>
       </div>
-      <p class="hint">Für Pizzen, die du kurzfristig ergänzt, wenn die Biga schon reift. Mehl und Wasser werden oben direkt mit eingerechnet – ohne zusätzliche Hefe.</p>
+      <p class="hint" id="extraHint">Für Pizzen, die du kurzfristig ergänzt, wenn die Biga schon reift. Mehl und Wasser werden oben direkt mit eingerechnet – ohne zusätzliche Hefe.</p>
       <p class="hint" id="extraYeastHint" style="color:var(--passata); font-weight:600;" hidden></p>
     </details>
 
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Pizzamehl</span><span class="amt" id="mainFlour">776,0 g</span></div>
-      <div class="ingredient-row"><span>Wasser, eiskalt</span><span class="amt" id="mainWater">582,0 g</span></div>
-      <div class="ingredient-row"><span>Salz</span><span class="amt" id="mainSalt">39,0 g</span></div>
+      <div class="ingredient-row"><span id="mainFlourLabel">Pizzamehl</span><span class="amt" id="mainFlour">776,0 g</span></div>
+      <div class="ingredient-row"><span id="mainWaterLabel">Wasser, eiskalt</span><span class="amt" id="mainWater">582,0 g</span></div>
+      <div class="ingredient-row"><span id="mainSaltLabel">Salz</span><span class="amt" id="mainSalt">39,0 g</span></div>
     </div>
-    <div class="step-total"><span>Summe Hauptteig</span><span class="amt" id="mainTotal">1397,0 g</span></div>
+    <div class="step-total"><span id="sumMainLabel1">Summe Hauptteig</span><span class="amt" id="mainTotal">1397,0 g</span></div>
   </div>
 </section>
 
@@ -708,33 +752,33 @@
   <div class="shop-card">
     <div class="shop-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      <h3>Gesamtteig</h3>
+      <h3 id="shoppingTitle1">Gesamtteig</h3>
     </div>
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Pizzamehl (11&nbsp;% Protein)</span><span class="amt" id="totalFlour">1552,0 g</span></div>
-      <div class="ingredient-row"><span>Wasser</span><span class="amt" id="totalWater">931,2 g</span></div>
-      <div class="ingredient-row"><span>Frischhefe</span><span class="amt" id="totalYeast">3,4 g</span></div>
-      <div class="ingredient-row"><span>Salz</span><span class="amt" id="totalSalt">39,0 g</span></div>
+      <div class="ingredient-row"><span id="totalFlourLabel">Pizzamehl (11&nbsp;% Protein)</span><span class="amt" id="totalFlour">1552,0 g</span></div>
+      <div class="ingredient-row"><span id="totalWaterLabel1">Wasser</span><span class="amt" id="totalWater">931,2 g</span></div>
+      <div class="ingredient-row"><span id="totalYeastLabel">Frischhefe</span><span class="amt" id="totalYeast">3,4 g</span></div>
+      <div class="ingredient-row"><span id="totalSaltLabel1">Salz</span><span class="amt" id="totalSalt">39,0 g</span></div>
     </div>
   </div>
 </section>
 
-<p class="hint" style="text-align:center; margin-top:10px; padding-inline:10px;">Enthält 2&nbsp;% Verarbeitungspuffer. Wasseraufnahme wird aus dem Protein-Gehalt geschätzt (Faustregel) und lässt sich manuell übersteuern.</p>
+<p class="hint" id="pizzaFootnote" style="text-align:center; margin-top:10px; padding-inline:10px;">Enthält 2&nbsp;% Verarbeitungspuffer. Wasseraufnahme wird aus dem Protein-Gehalt geschätzt (Faustregel) und lässt sich manuell übersteuern.</p>
 
 </div>
 
 <div id="panelBread" role="tabpanel" hidden>
 
-<p class="panel-eyebrow">Roggen-Vorteig · Tag 1–3</p>
-<p class="panel-intro">Skaliert Mehl, Wasser, Salz und Backmalz auf deine Brotanzahl und das gewünschte Gewicht pro Brot um.</p>
+<p class="panel-eyebrow" id="breadEyebrow">Roggen-Vorteig · Tag 1–3</p>
+<p class="panel-intro" id="breadIntro">Skaliert Mehl, Wasser, Salz und Backmalz auf deine Brotanzahl und das gewünschte Gewicht pro Brot um.</p>
 
 <section>
-  <h2 class="section-title">Einstellungen</h2>
+  <h2 class="section-title" id="settingsTitle2">Einstellungen</h2>
   <div class="card">
 
     <div class="field">
       <div class="field-row">
-        <span class="field-label">Anzahl Brote</span>
+        <span class="field-label" id="breadCountLabel">Anzahl Brote</span>
         <div class="stepper">
           <button type="button" id="breadCountMinus" aria-label="Weniger Brote">–</button>
           <span class="val" id="breadCountValue">1</span>
@@ -745,7 +789,7 @@
 
     <div class="field">
       <div class="field-row">
-        <span class="field-label">Gewicht pro Brot</span>
+        <span class="field-label" id="breadWeightLabel">Gewicht pro Brot</span>
         <div class="stepper">
           <button type="button" id="breadWeightMinus" aria-label="Weniger Gramm">–</button>
           <span class="val" id="breadWeightValue">1450 g</span>
@@ -758,110 +802,110 @@
 </section>
 
 <section class="hero" id="breadHero">
-  <p class="hero-label">Gesamtteig</p>
+  <p class="hero-label" id="totalDoughLabel2">Gesamtteig</p>
   <p class="hero-value" id="breadHeroTotal">1447<span>g</span></p>
   <div class="hero-stats">
     <div class="hero-stat">
-      <div class="k">Hydration</div>
+      <div class="k" id="hydrationStatLabel2">Hydration</div>
       <div class="v" id="breadHeroHydration">64,7 %</div>
     </div>
     <div class="hero-stat">
-      <div class="k">Brote</div>
+      <div class="k" id="loavesStatLabel1">Brote</div>
       <div class="v" id="breadHeroCount">1 × 1447 g</div>
     </div>
   </div>
 </section>
 
 <section>
-  <h2 class="section-title">Zubereitung</h2>
+  <h2 class="section-title" id="prepTitle2">Zubereitung</h2>
 
   <div class="step-card" style="--step-accent: var(--olive);">
     <div class="step-head">
       <span class="step-num">1</span>
-      <h3>Vorteig</h3>
+      <h3 id="breadStep1Title">Vorteig</h3>
     </div>
-    <p class="step-timing">Tag 1, ca. 12 Std. vor dem Hauptteig ansetzen (z. B. abends)</p>
+    <p class="step-timing" id="breadStep1Timing">Tag 1, ca. 12 Std. vor dem Hauptteig ansetzen (z. B. abends)</p>
 
     <details class="instructions">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> Rezept / Anleitung</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> <span id="instructionsLabel3">Rezept / Anleitung</span></summary>
       <ol class="steps">
-        <li><span class="n">1.</span><span>Roggenvollkornmehl und Wasser in einer Schüssel gut vermischen.</span></li>
-        <li><span class="n">2.</span><span>Deinen gesamten Sauerteigstarter aus dem Glas dazugeben – am einfachsten etwas vom abgewogenen Wasser ins Glas geben, kurz schütteln und dazugießen, so bekommst du ihn restlos heraus, ohne ihn zu berühren.</span></li>
-        <li><span class="n">3.</span><span>Mit einem sauberen Tuch abdecken und an einem warmen Ort ca. 12 Std. reifen lassen.</span></li>
+        <li><span class="n">1.</span><span id="breadPre1">Roggenvollkornmehl und Wasser in einer Schüssel gut vermischen.</span></li>
+        <li><span class="n">2.</span><span id="breadPre2">Deinen gesamten Sauerteigstarter aus dem Glas dazugeben – am einfachsten etwas vom abgewogenen Wasser ins Glas geben, kurz schütteln und dazugießen, so bekommst du ihn restlos heraus, ohne ihn zu berühren.</span></li>
+        <li><span class="n">3.</span><span id="breadPre3">Mit einem sauberen Tuch abdecken und an einem warmen Ort ca. 12 Std. reifen lassen.</span></li>
       </ol>
     </details>
 
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Roggenvollkornmehl</span><span class="amt" id="breadVorteigFlour">400,9 g</span></div>
-      <div class="ingredient-row"><span>Wasser</span><span class="amt" id="breadVorteigWater">400,9 g</span></div>
-      <div class="ingredient-row"><span>Sauerteigstarter</span><span class="amt">gesamter Inhalt aus dem Glas</span></div>
+      <div class="ingredient-row"><span id="ryeFlourLabel1">Roggenvollkornmehl</span><span class="amt" id="breadVorteigFlour">400,9 g</span></div>
+      <div class="ingredient-row"><span id="waterLabel1">Wasser</span><span class="amt" id="breadVorteigWater">400,9 g</span></div>
+      <div class="ingredient-row"><span id="starterLabel1">Sauerteigstarter</span><span class="amt" id="starterNote1">gesamter Inhalt aus dem Glas</span></div>
     </div>
-    <div class="step-total"><span>Summe Vorteig (zzgl. Starter)</span><span class="amt" id="breadVorteigTotal">801,8 g</span></div>
+    <div class="step-total"><span id="sumPrefermentLabel">Summe Vorteig (zzgl. Starter)</span><span class="amt" id="breadVorteigTotal">801,8 g</span></div>
   </div>
 
   <div class="step-card" style="--step-accent: var(--basil);">
     <div class="step-head">
       <span class="step-num">2</span>
-      <h3>Hauptteig</h3>
+      <h3 id="mainStepTitle2">Hauptteig</h3>
     </div>
-    <p class="step-timing">Tag 2, morgens mit dem gereiften Vorteig verkneten</p>
+    <p class="step-timing" id="breadStep2Timing">Tag 2, morgens mit dem gereiften Vorteig verkneten</p>
 
     <details class="instructions">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> Rezept / Anleitung</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> <span id="instructionsLabel4">Rezept / Anleitung</span></summary>
       <ol class="steps">
-        <li><span class="n">1.</span><span>Wasser, den fertigen Vorteig sowie Pizzamehl/Semola und Weizenmehl/Kartoffeln in eine große Schüssel geben.</span></li>
-        <li><span class="n">2.</span><span>Vorteig dabei nicht mit den Fingern berühren – Löffel oder Spatel verwenden, um Schimmelbildung zu vermeiden. Ca. 50–70 g Vorteig für den nächsten Ansatz zurückbehalten und kühl lagern.</span></li>
-        <li><span class="n">3.</span><span>Backmalz und Salz dazugeben, alles gut vermengen.</span></li>
-        <li><span class="n">4.</span><span>Mit einem Tuch abdecken, 3–4 Std. bei Raumtemperatur gehen lassen, dann in geölte Backformen füllen.</span></li>
-        <li><span class="n">5.</span><span>Alternativ: Teig direkt in geölte Formen füllen und unabgedeckt über Nacht im Kühlschrank reifen lassen.</span></li>
+        <li><span class="n">1.</span><span id="breadMain1">Wasser, den fertigen Vorteig sowie Pizzamehl/Semola und Weizenmehl/Kartoffeln in eine große Schüssel geben.</span></li>
+        <li><span class="n">2.</span><span id="breadMain2">Vorteig dabei nicht mit den Fingern berühren – Löffel oder Spatel verwenden, um Schimmelbildung zu vermeiden. Ca. 50–70 g Vorteig für den nächsten Ansatz zurückbehalten und kühl lagern.</span></li>
+        <li><span class="n">3.</span><span id="breadMain3">Backmalz und Salz dazugeben, alles gut vermengen.</span></li>
+        <li><span class="n">4.</span><span id="breadMain4">Mit einem Tuch abdecken, 3–4 Std. bei Raumtemperatur gehen lassen, dann in geölte Backformen füllen.</span></li>
+        <li><span class="n">5.</span><span id="breadMain5">Alternativ: Teig direkt in geölte Formen füllen und unabgedeckt über Nacht im Kühlschrank reifen lassen.</span></li>
       </ol>
     </details>
 
     <details class="instructions" style="--step-accent: var(--steel);">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">🥔</span> Mehl-Varianten</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">🥔</span> <span id="flourVariantsTitle">Mehl-Varianten</span></summary>
       <div class="field" style="margin-top:10px;">
         <div class="field-row">
-          <span class="field-label">Semola-Anteil (ersetzt Pizzamehl)</span>
+          <span class="field-label" id="semolaShareLabel">Semola-Anteil (ersetzt Pizzamehl)</span>
           <span class="slider-value" id="semolaValue" style="color:var(--steel);">50 %</span>
         </div>
         <input type="range" id="semolaSlider" min="0" max="50" step="1" value="50">
       </div>
       <div class="field">
         <div class="field-row">
-          <span class="field-label">Kartoffel-Anteil (ersetzt Weizenmehl)</span>
+          <span class="field-label" id="potatoShareLabel">Kartoffel-Anteil (ersetzt Weizenmehl)</span>
           <span class="slider-value" id="kartoffelValue" style="color:var(--steel);">33 %</span>
         </div>
         <input type="range" id="kartoffelSlider" min="0" max="40" step="1" value="33">
       </div>
-      <p class="hint">Pizzamehl lässt sich zu bis zu 50&nbsp;% mit Semola (feiner Hartweizengrieß) ersetzen – ergibt eine besonders gute Kruste. Weizenmehl lässt sich teilweise durch gequetschte, gekochte Kartoffeln ersetzen.</p>
+      <p class="hint" id="flourVariantsHint">Pizzamehl lässt sich zu bis zu 50&nbsp;% mit Semola (feiner Hartweizengrieß) ersetzen – ergibt eine besonders gute Kruste. Weizenmehl lässt sich teilweise durch gequetschte, gekochte Kartoffeln ersetzen.</p>
     </details>
 
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Wasser, eiskalt</span><span class="amt" id="breadMainWater">1252,9 g</span></div>
-      <div class="ingredient-row"><span>Pizzamehl Typ 00</span><span class="amt" id="breadPizzaMehl">400,9 g</span></div>
-      <div class="ingredient-row" id="semolaRow"><span>Semola</span><span class="amt" id="breadSemola">400,9 g</span></div>
-      <div class="ingredient-row"><span>Weizenmehl Typ 550</span><span class="amt" id="breadWeizen">902,1 g</span></div>
-      <div class="ingredient-row" id="kartoffelRow"><span>Kartoffeln, gequetscht</span><span class="amt" id="breadKartoffeln">451,0 g</span></div>
-      <div class="ingredient-row"><span>Backmalz</span><span class="amt" id="breadMalt">90,2 g</span></div>
-      <div class="ingredient-row"><span>Salz</span><span class="amt" id="breadSalt">50,1 g</span></div>
+      <div class="ingredient-row"><span id="mainWaterLabel2">Wasser, eiskalt</span><span class="amt" id="breadMainWater">1252,9 g</span></div>
+      <div class="ingredient-row"><span id="pizzaFlour00Label1">Pizzamehl Typ 00</span><span class="amt" id="breadPizzaMehl">400,9 g</span></div>
+      <div class="ingredient-row" id="semolaRow"><span id="semolaLabel1">Semola</span><span class="amt" id="breadSemola">400,9 g</span></div>
+      <div class="ingredient-row"><span id="wheatFlour550Label1">Weizenmehl Typ 550</span><span class="amt" id="breadWeizen">902,1 g</span></div>
+      <div class="ingredient-row" id="kartoffelRow"><span id="potatoesLabel1">Kartoffeln, gequetscht</span><span class="amt" id="breadKartoffeln">451,0 g</span></div>
+      <div class="ingredient-row"><span id="maltLabel1">Backmalz</span><span class="amt" id="breadMalt">90,2 g</span></div>
+      <div class="ingredient-row"><span id="saltLabel1">Salz</span><span class="amt" id="breadSalt">50,1 g</span></div>
     </div>
-    <div class="step-total"><span>Summe Hauptteig</span><span class="amt" id="breadMainTotal">3548,2 g</span></div>
+    <div class="step-total"><span id="sumMainLabel2">Summe Hauptteig</span><span class="amt" id="breadMainTotal">3548,2 g</span></div>
   </div>
 
   <div class="step-card" style="--step-accent: var(--olive);">
     <div class="step-head">
       <span class="step-num">3</span>
-      <h3>Backen</h3>
+      <h3 id="bakeStepTitle1">Backen</h3>
     </div>
-    <p class="step-timing">Tag 3, morgens</p>
+    <p class="step-timing" id="breadStep3Timing">Tag 3, morgens</p>
 
     <details class="instructions">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> Rezept / Anleitung</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> <span id="instructionsLabel5">Rezept / Anleitung</span></summary>
       <ol class="steps">
-        <li><span class="n">1.</span><span>Ofen auf 230 °C Umluft vorheizen, eine große Schale Wasser mit in den Ofen stellen – sorgt für Luftfeuchtigkeit, eine schöne Kruste und verhindert trockene Flecken.</span></li>
-        <li><span class="n">2.</span><span>Warten, bis Ofen und Wasser richtig heiß sind. Brote 30 Minuten in der Form auf mittlerer Schiene backen.</span></li>
-        <li><span class="n">3.</span><span>Brote aus der Form nehmen, Wasserschale entfernen, weitere 20–30 Minuten ohne Form fertig backen.</span></li>
-        <li><span class="n">4.</span><span>Für die letzten 30 Minuten die Temperatur etwas reduzieren, damit die Brote nicht zu dunkel werden.</span></li>
+        <li><span class="n">1.</span><span id="breadBake1">Ofen auf 230 °C Umluft vorheizen, eine große Schale Wasser mit in den Ofen stellen – sorgt für Luftfeuchtigkeit, eine schöne Kruste und verhindert trockene Flecken.</span></li>
+        <li><span class="n">2.</span><span id="breadBake2">Warten, bis Ofen und Wasser richtig heiß sind. Brote 30 Minuten in der Form auf mittlerer Schiene backen.</span></li>
+        <li><span class="n">3.</span><span id="breadBake3">Brote aus der Form nehmen, Wasserschale entfernen, weitere 20–30 Minuten ohne Form fertig backen.</span></li>
+        <li><span class="n">4.</span><span id="breadBake4">Für die letzten 30 Minuten die Temperatur etwas reduzieren, damit die Brote nicht zu dunkel werden.</span></li>
       </ol>
     </details>
   </div>
@@ -871,37 +915,37 @@
   <div class="shop-card">
     <div class="shop-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      <h3>Gesamtteig</h3>
+      <h3 id="shoppingTitle2">Gesamtteig</h3>
     </div>
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Roggenvollkornmehl</span><span class="amt" id="breadTotalRoggen">400,9 g</span></div>
-      <div class="ingredient-row"><span>Pizzamehl Typ 00</span><span class="amt" id="breadTotalPizza">400,9 g</span></div>
-      <div class="ingredient-row" id="semolaTotalRow"><span>Semola</span><span class="amt" id="breadTotalSemola">400,9 g</span></div>
-      <div class="ingredient-row"><span>Weizenmehl Typ 550</span><span class="amt" id="breadTotalWeizen">902,1 g</span></div>
-      <div class="ingredient-row" id="kartoffelTotalRow"><span>Kartoffeln, gequetscht</span><span class="amt" id="breadTotalKartoffeln">451,0 g</span></div>
-      <div class="ingredient-row"><span>Wasser</span><span class="amt" id="breadTotalWater">1653,8 g</span></div>
-      <div class="ingredient-row"><span>Backmalz</span><span class="amt" id="breadTotalMalt">90,2 g</span></div>
-      <div class="ingredient-row"><span>Salz</span><span class="amt" id="breadTotalSalt">50,1 g</span></div>
+      <div class="ingredient-row"><span id="ryeFlourLabel2">Roggenvollkornmehl</span><span class="amt" id="breadTotalRoggen">400,9 g</span></div>
+      <div class="ingredient-row"><span id="pizzaFlour00Label2">Pizzamehl Typ 00</span><span class="amt" id="breadTotalPizza">400,9 g</span></div>
+      <div class="ingredient-row" id="semolaTotalRow"><span id="semolaLabel2">Semola</span><span class="amt" id="breadTotalSemola">400,9 g</span></div>
+      <div class="ingredient-row"><span id="wheatFlour550Label2">Weizenmehl Typ 550</span><span class="amt" id="breadTotalWeizen">902,1 g</span></div>
+      <div class="ingredient-row" id="kartoffelTotalRow"><span id="potatoesLabel2">Kartoffeln, gequetscht</span><span class="amt" id="breadTotalKartoffeln">451,0 g</span></div>
+      <div class="ingredient-row"><span id="waterLabel2">Wasser</span><span class="amt" id="breadTotalWater">1653,8 g</span></div>
+      <div class="ingredient-row"><span id="maltLabel2">Backmalz</span><span class="amt" id="breadTotalMalt">90,2 g</span></div>
+      <div class="ingredient-row"><span id="saltLabel2">Salz</span><span class="amt" id="breadTotalSalt">50,1 g</span></div>
     </div>
   </div>
 </section>
 
-<p class="hint" style="text-align:center; margin-top:10px; padding-inline:10px;">Enthält weder deinen Sauerteigstarter aus dem Glas noch die ca. 50–70&nbsp;g, die du für den nächsten Ansatz zurückbehältst – beides ist keine zugekaufte Zutat.</p>
+<p class="hint" id="breadFootnote" style="text-align:center; margin-top:10px; padding-inline:10px;">Enthält weder deinen Sauerteigstarter aus dem Glas noch die ca. 50–70&nbsp;g, die du für den nächsten Ansatz zurückbehältst – beides ist keine zugekaufte Zutat.</p>
 
 </div>
 
 <div id="panelRoggen" role="tabpanel" hidden>
 
-<p class="panel-eyebrow">Engelmann'scher Flachlaib · EFL#1</p>
-<p class="panel-intro">Sauerteig + Brühstück aus Roggenschrot, mit Pizzamehl zum Flachlaib verknetet. Skaliert auf deine Laibanzahl und das gewünschte Gewicht pro Laib.</p>
+<p class="panel-eyebrow" id="roggenEyebrow">Engelmann'scher Flachlaib · EFL#1</p>
+<p class="panel-intro" id="roggenIntro">Sauerteig + Brühstück aus Roggenschrot, mit Pizzamehl zum Flachlaib verknetet. Skaliert auf deine Laibanzahl und das gewünschte Gewicht pro Laib.</p>
 
 <section>
-  <h2 class="section-title">Einstellungen</h2>
+  <h2 class="section-title" id="settingsTitle3">Einstellungen</h2>
   <div class="card">
 
     <div class="field">
       <div class="field-row">
-        <span class="field-label">Anzahl Laibe</span>
+        <span class="field-label" id="loafCountLabel">Anzahl Laibe</span>
         <div class="stepper">
           <button type="button" id="roggenCountMinus" aria-label="Weniger Laibe">–</button>
           <span class="val" id="roggenCountValue">2</span>
@@ -912,7 +956,7 @@
 
     <div class="field">
       <div class="field-row">
-        <span class="field-label">Gewicht pro Laib</span>
+        <span class="field-label" id="weightPerLoafLabel">Gewicht pro Laib</span>
         <div class="stepper">
           <button type="button" id="roggenWeightMinus" aria-label="Weniger Gramm">–</button>
           <span class="val" id="roggenWeightValue">1218 g</span>
@@ -925,143 +969,143 @@
 </section>
 
 <section class="hero" id="roggenHero">
-  <p class="hero-label">Gesamtteig</p>
+  <p class="hero-label" id="totalDoughLabel3">Gesamtteig</p>
   <p class="hero-value" id="roggenHeroTotal">2436<span>g</span></p>
   <div class="hero-stats">
     <div class="hero-stat">
-      <div class="k">Hydration</div>
+      <div class="k" id="hydrationStatLabel3">Hydration</div>
       <div class="v" id="roggenHeroHydration">74,1 %</div>
     </div>
     <div class="hero-stat">
-      <div class="k">Laibe</div>
+      <div class="k" id="loavesStatLabel2">Laibe</div>
       <div class="v" id="roggenHeroCount">2 × 1218 g</div>
     </div>
   </div>
 </section>
 
 <section>
-  <h2 class="section-title">Zubereitung</h2>
+  <h2 class="section-title" id="prepTitle3">Zubereitung</h2>
 
   <div class="step-card" style="--step-accent: var(--olive);">
     <div class="step-head">
       <span class="step-num">1</span>
-      <h3>Sauerteig</h3>
+      <h3 id="sauerteigStepTitle">Sauerteig</h3>
     </div>
-    <p class="step-timing">Mind. 12 Std. vorher ansetzen, ideal 26–28 °C</p>
+    <p class="step-timing" id="roggenStep1Timing">Mind. 12 Std. vorher ansetzen, ideal 26–28 °C</p>
 
     <details class="instructions">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> Rezept / Anleitung</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> <span id="instructionsLabel6">Rezept / Anleitung</span></summary>
       <ol class="steps">
-        <li><span class="n">1.</span><span>Roggenvollkornmehl, warmes Wasser (max. 50 °C) und Sauerteigstarter in einer Schüssel vermischen, bis keine Mehlnester mehr sichtbar sind.</span></li>
-        <li><span class="n">2.</span><span>Mit einem Deckel mit kleinem Loch verschließen und mindestens 12 Std. an einem warmen Ort (ideal 26–28 °C) versauern lassen. Der Ansatz kann je nach Aktivität bis zum Deckel aufsteigen.</span></li>
-        <li><span class="n">3.</span><span>Fertig ist der Sauerteig, wenn er schön porig geworden ist und säuerlich riecht – je länger er versauert, desto flüssiger und säuerlicher wird er.</span></li>
+        <li><span class="n">1.</span><span id="roggenPre1">Roggenvollkornmehl, warmes Wasser (max. 50 °C) und Sauerteigstarter in einer Schüssel vermischen, bis keine Mehlnester mehr sichtbar sind.</span></li>
+        <li><span class="n">2.</span><span id="roggenPre2">Mit einem Deckel mit kleinem Loch verschließen und mindestens 12 Std. an einem warmen Ort (ideal 26–28 °C) versauern lassen. Der Ansatz kann je nach Aktivität bis zum Deckel aufsteigen.</span></li>
+        <li><span class="n">3.</span><span id="roggenPre3">Fertig ist der Sauerteig, wenn er schön porig geworden ist und säuerlich riecht – je länger er versauert, desto flüssiger und säuerlicher wird er.</span></li>
       </ol>
     </details>
 
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Roggenvollkornmehl</span><span class="amt" id="roggenSauerteigMehl">500 g</span></div>
-      <div class="ingredient-row"><span>Wasser, warm (≤50&nbsp;°C)</span><span class="amt" id="roggenSauerteigWasser">500 g</span></div>
-      <div class="ingredient-row"><span>Sauerteigstarter</span><span class="amt">aktiver Starter aus dem Glas</span></div>
+      <div class="ingredient-row"><span id="ryeFlourLabel3">Roggenvollkornmehl</span><span class="amt" id="roggenSauerteigMehl">500 g</span></div>
+      <div class="ingredient-row"><span id="warmWaterLabel">Wasser, warm (≤50&nbsp;°C)</span><span class="amt" id="roggenSauerteigWasser">500 g</span></div>
+      <div class="ingredient-row"><span id="starterLabel2">Sauerteigstarter</span><span class="amt" id="starterNote2">aktiver Starter aus dem Glas</span></div>
     </div>
-    <div class="step-total"><span>Summe Sauerteig (zzgl. Starter)</span><span class="amt" id="roggenSauerteigTotal">1000 g</span></div>
+    <div class="step-total"><span id="sumSourdoughLabel">Summe Sauerteig (zzgl. Starter)</span><span class="amt" id="roggenSauerteigTotal">1000 g</span></div>
   </div>
 
   <div class="step-card" style="--step-accent: var(--steel);">
     <div class="step-head">
       <span class="step-num">2</span>
-      <h3>Brühstück</h3>
+      <h3 id="soakerStepTitle">Brühstück</h3>
     </div>
-    <p class="step-timing">Am Backtag, ca. 2–3 Std. vor dem Hauptteig</p>
+    <p class="step-timing" id="roggenStep2Timing">Am Backtag, ca. 2–3 Std. vor dem Hauptteig</p>
 
     <details class="instructions">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> Rezept / Anleitung</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> <span id="instructionsLabel7">Rezept / Anleitung</span></summary>
       <ol class="steps">
-        <li><span class="n">1.</span><span>Roggenschrot (grob gemahlen, z.&nbsp;B. gröbste Stufe der Getreidemühle) mit kochendem Wasser in einer Schüssel übergießen.</span></li>
-        <li><span class="n">2.</span><span>Mit einem Deckel abdecken und ca. 2–3 Std. quellen und abkühlen lassen.</span></li>
+        <li><span class="n">1.</span><span id="roggenBrueh1">Roggenschrot (grob gemahlen, z.&nbsp;B. gröbste Stufe der Getreidemühle) mit kochendem Wasser in einer Schüssel übergießen.</span></li>
+        <li><span class="n">2.</span><span id="roggenBrueh2">Mit einem Deckel abdecken und ca. 2–3 Std. quellen und abkühlen lassen.</span></li>
       </ol>
     </details>
 
     <details class="instructions" style="--step-accent: var(--steel);">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">💧</span> Brühstück-Wassermenge</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">💧</span> <span id="bruehWasserTitle">Brühstück-Wassermenge</span></summary>
       <div class="field" style="margin-top:10px;">
         <div class="field-row">
-          <span class="field-label">Wasseranteil</span>
+          <span class="field-label" id="waterShareLabel">Wasseranteil</span>
           <span class="slider-value" id="bruehWasserValue" style="color:var(--steel);">125 %</span>
         </div>
         <input type="range" id="bruehWasserSlider" min="100" max="150" step="1" value="125">
       </div>
-      <p class="hint">Original-Rezept: 400–600&nbsp;g Wasser auf 400&nbsp;g Roggenschrot (= 100–150&nbsp;%). Mehr Wasser ergibt ein weicheres Brot.</p>
+      <p class="hint" id="bruehWasserHint">Original-Rezept: 400–600&nbsp;g Wasser auf 400&nbsp;g Roggenschrot (= 100–150&nbsp;%). Mehr Wasser ergibt ein weicheres Brot.</p>
     </details>
 
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Roggenschrot, grob</span><span class="amt" id="roggenSchrot">400 g</span></div>
-      <div class="ingredient-row"><span>Wasser, kochend</span><span class="amt" id="roggenBruehWasser">500 g</span></div>
+      <div class="ingredient-row"><span id="ryeGritsLabel1">Roggenschrot, grob</span><span class="amt" id="roggenSchrot">400 g</span></div>
+      <div class="ingredient-row"><span id="boilingWaterLabel">Wasser, kochend</span><span class="amt" id="roggenBruehWasser">500 g</span></div>
     </div>
-    <div class="step-total"><span>Summe Brühstück</span><span class="amt" id="roggenBruehTotal">900 g</span></div>
+    <div class="step-total"><span id="sumSoakerLabel">Summe Brühstück</span><span class="amt" id="roggenBruehTotal">900 g</span></div>
   </div>
 
   <div class="step-card" style="--step-accent: var(--basil);">
     <div class="step-head">
       <span class="step-num">3</span>
-      <h3>Hauptteig</h3>
+      <h3 id="mainStepTitle3">Hauptteig</h3>
     </div>
-    <p class="step-timing">Am Backtag, mit Sauerteig und Brühstück verkneten</p>
+    <p class="step-timing" id="roggenStep3Timing">Am Backtag, mit Sauerteig und Brühstück verkneten</p>
 
     <details class="instructions">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> Rezept / Anleitung</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> <span id="instructionsLabel8">Rezept / Anleitung</span></summary>
       <ol class="steps">
-        <li><span class="n">1.</span><span>Das abgekühlte Brühstück mit dem fertigen Sauerteig vermischen.</span></li>
-        <li><span class="n">2.</span><span>Pizza-Weizenmehl, Brotgewürz, Salz und Backmalz (und ggf. Hefe) dazugeben.</span></li>
-        <li><span class="n">3.</span><span>5–10 Minuten mit der Küchenmaschine (Knethaken) verkneten.</span></li>
-        <li><span class="n">4.</span><span>Teig in gleich große Portionen teilen und in bemehlte Gärkörbchen geben (ca. halbvoll).</span></li>
-        <li><span class="n">5.</span><span>Mit einem Küchenhandtuch abgedeckt an einem warmen Ort (ideal 26&nbsp;°C) gehen lassen, bis der Teig am oberen Rand der Gärkörbchen angekommen ist (oder leicht darüber).</span></li>
+        <li><span class="n">1.</span><span id="roggenMain1">Das abgekühlte Brühstück mit dem fertigen Sauerteig vermischen.</span></li>
+        <li><span class="n">2.</span><span id="roggenMain2">Pizza-Weizenmehl, Brotgewürz, Salz und Backmalz (und ggf. Hefe) dazugeben.</span></li>
+        <li><span class="n">3.</span><span id="roggenMain3">5–10 Minuten mit der Küchenmaschine (Knethaken) verkneten.</span></li>
+        <li><span class="n">4.</span><span id="roggenMain4">Teig in gleich große Portionen teilen und in bemehlte Gärkörbchen geben (ca. halbvoll).</span></li>
+        <li><span class="n">5.</span><span id="roggenMain5">Mit einem Küchenhandtuch abgedeckt an einem warmen Ort (ideal 26&nbsp;°C) gehen lassen, bis der Teig am oberen Rand der Gärkörbchen angekommen ist (oder leicht darüber).</span></li>
       </ol>
     </details>
 
     <details class="instructions" style="--step-accent: var(--steel);">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">🌾</span> Backmalz &amp; Hefe</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">🌾</span> <span id="maltYeastTitle">Backmalz &amp; Hefe</span></summary>
       <div class="field" style="margin-top:10px;">
         <div class="field-row">
-          <span class="field-label">Backmalz</span>
+          <span class="field-label" id="maltSliderLabel">Backmalz</span>
           <span class="slider-value" id="roggenMaltPctValue" style="color:var(--steel);">45 g</span>
         </div>
         <input type="range" id="roggenMaltSlider" min="40" max="50" step="1" value="45">
       </div>
       <div class="field">
         <div class="field-row">
-          <span class="field-label">Zusätzliche Hefe (optional)</span>
+          <span class="field-label" id="extraYeastOptLabel">Zusätzliche Hefe (optional)</span>
           <span class="slider-value" id="roggenHefeValue" style="color:var(--steel);">0 g</span>
         </div>
         <input type="range" id="roggenHefeSlider" min="0" max="20" step="1" value="0">
       </div>
-      <p class="hint">Mengen bezogen auf 2 Laibe à ca. 1218&nbsp;g, skalieren mit deiner Laibanzahl mit. Hefe ist laut Rezept optional ("ggf.") – beschleunigt die Gare, meist nicht nötig.</p>
+      <p class="hint" id="maltYeastHint">Mengen bezogen auf 2 Laibe à ca. 1218&nbsp;g, skalieren mit deiner Laibanzahl mit. Hefe ist laut Rezept optional ("ggf.") – beschleunigt die Gare, meist nicht nötig.</p>
     </details>
 
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Pizza-Weizenmehl Tipo 00</span><span class="amt" id="roggenWeizen">450 g</span></div>
-      <div class="ingredient-row"><span>Brotgewürz</span><span class="amt" id="roggenGewuerz">10 g</span></div>
-      <div class="ingredient-row"><span>Salz</span><span class="amt" id="roggenSalz">30 g</span></div>
-      <div class="ingredient-row"><span>Backmalz</span><span class="amt" id="roggenMalz">45 g</span></div>
-      <div class="ingredient-row" id="roggenHefeRow"><span>Hefe</span><span class="amt" id="roggenHefe">0 g</span></div>
+      <div class="ingredient-row"><span id="pizzaWheat00Label1">Pizza-Weizenmehl Tipo 00</span><span class="amt" id="roggenWeizen">450 g</span></div>
+      <div class="ingredient-row"><span id="breadSpiceLabel1">Brotgewürz</span><span class="amt" id="roggenGewuerz">10 g</span></div>
+      <div class="ingredient-row"><span id="saltLabel3">Salz</span><span class="amt" id="roggenSalz">30 g</span></div>
+      <div class="ingredient-row"><span id="maltLabel3">Backmalz</span><span class="amt" id="roggenMalz">45 g</span></div>
+      <div class="ingredient-row" id="roggenHefeRow"><span id="yeastLabel1">Hefe</span><span class="amt" id="roggenHefe">0 g</span></div>
     </div>
-    <div class="step-total"><span>Summe Hauptteig-Zutaten</span><span class="amt" id="roggenMainTotal">535 g</span></div>
+    <div class="step-total"><span id="sumMainIngredientsLabel">Summe Hauptteig-Zutaten</span><span class="amt" id="roggenMainTotal">535 g</span></div>
   </div>
 
   <div class="step-card" style="--step-accent: var(--passata);">
     <div class="step-head">
       <span class="step-num">4</span>
-      <h3>Backen</h3>
+      <h3 id="bakeStepTitle2">Backen</h3>
     </div>
-    <p class="step-timing">Dampf-Backofen, gestufte Feuchtigkeit</p>
+    <p class="step-timing" id="roggenStep4Timing">Dampf-Backofen, gestufte Feuchtigkeit</p>
 
     <details class="instructions">
-      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> Rezept / Anleitung</summary>
+      <summary><span class="chevron">▸</span> <span aria-hidden="true">📋</span> <span id="instructionsLabel9">Rezept / Anleitung</span></summary>
       <ol class="steps">
-        <li><span class="n">1.</span><span>Ofen auf 230&nbsp;°C mit 100&nbsp;% Feuchtigkeit vorheizen.</span></li>
-        <li><span class="n">2.</span><span>Teig vorsichtig aus den Gärkörbchen auf ein mit Dauerbackfolie belegtes Rost stürzen und in den Ofen schieben.</span></li>
-        <li><span class="n">3.</span><span>20 Minuten bei 230&nbsp;°C und 100&nbsp;% Feuchtigkeit backen.</span></li>
-        <li><span class="n">4.</span><span>20 Minuten bei 230&nbsp;°C und 60&nbsp;% Feuchtigkeit backen.</span></li>
-        <li><span class="n">5.</span><span>20 Minuten bei 230&nbsp;°C und 30&nbsp;% Feuchtigkeit backen – je nach gewünschter Krustenfestigkeit ggf. anpassen.</span></li>
+        <li><span class="n">1.</span><span id="roggenBake1">Ofen auf 230&nbsp;°C mit 100&nbsp;% Feuchtigkeit vorheizen.</span></li>
+        <li><span class="n">2.</span><span id="roggenBake2">Teig vorsichtig aus den Gärkörbchen auf ein mit Dauerbackfolie belegtes Rost stürzen und in den Ofen schieben.</span></li>
+        <li><span class="n">3.</span><span id="roggenBake3">20 Minuten bei 230&nbsp;°C und 100&nbsp;% Feuchtigkeit backen.</span></li>
+        <li><span class="n">4.</span><span id="roggenBake4">20 Minuten bei 230&nbsp;°C und 60&nbsp;% Feuchtigkeit backen.</span></li>
+        <li><span class="n">5.</span><span id="roggenBake5">20 Minuten bei 230&nbsp;°C und 30&nbsp;% Feuchtigkeit backen – je nach gewünschter Krustenfestigkeit ggf. anpassen.</span></li>
       </ol>
     </details>
   </div>
@@ -1071,28 +1115,268 @@
   <div class="shop-card">
     <div class="shop-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      <h3>Gesamtteig</h3>
+      <h3 id="shoppingTitle3">Gesamtteig</h3>
     </div>
     <div class="ingredient-list">
-      <div class="ingredient-row"><span>Roggenvollkornmehl</span><span class="amt" id="roggenTotalVollkorn">500 g</span></div>
-      <div class="ingredient-row"><span>Roggenschrot, grob</span><span class="amt" id="roggenTotalSchrot">400 g</span></div>
-      <div class="ingredient-row"><span>Pizza-Weizenmehl Tipo 00</span><span class="amt" id="roggenTotalWeizen">450 g</span></div>
-      <div class="ingredient-row"><span>Wasser</span><span class="amt" id="roggenTotalWasser">1000 g</span></div>
-      <div class="ingredient-row"><span>Brotgewürz</span><span class="amt" id="roggenTotalGewuerz">10 g</span></div>
-      <div class="ingredient-row"><span>Salz</span><span class="amt" id="roggenTotalSalz">30 g</span></div>
-      <div class="ingredient-row"><span>Backmalz</span><span class="amt" id="roggenTotalMalz">45 g</span></div>
-      <div class="ingredient-row" id="roggenTotalHefeRow"><span>Hefe</span><span class="amt" id="roggenTotalHefe">0 g</span></div>
+      <div class="ingredient-row"><span id="ryeFlourLabel4">Roggenvollkornmehl</span><span class="amt" id="roggenTotalVollkorn">500 g</span></div>
+      <div class="ingredient-row"><span id="ryeGritsLabel2">Roggenschrot, grob</span><span class="amt" id="roggenTotalSchrot">400 g</span></div>
+      <div class="ingredient-row"><span id="pizzaWheat00Label2">Pizza-Weizenmehl Tipo 00</span><span class="amt" id="roggenTotalWeizen">450 g</span></div>
+      <div class="ingredient-row"><span id="waterLabel3">Wasser</span><span class="amt" id="roggenTotalWasser">1000 g</span></div>
+      <div class="ingredient-row"><span id="breadSpiceLabel2">Brotgewürz</span><span class="amt" id="roggenTotalGewuerz">10 g</span></div>
+      <div class="ingredient-row"><span id="saltLabel4">Salz</span><span class="amt" id="roggenTotalSalz">30 g</span></div>
+      <div class="ingredient-row"><span id="maltLabel4">Backmalz</span><span class="amt" id="roggenTotalMalz">45 g</span></div>
+      <div class="ingredient-row" id="roggenTotalHefeRow"><span id="yeastLabel2">Hefe</span><span class="amt" id="roggenTotalHefe">0 g</span></div>
     </div>
   </div>
 </section>
 
-<p class="hint" style="text-align:center; margin-top:10px; padding-inline:10px;">Enthält nicht deinen Sauerteigstarter aus dem Glas. Mehl-Tipp: Roggenmehl &amp; -schrot von Demeter, Pizzamehl von Caputo (blauer Sack) oder eine deutsche Tipo-00-Alternative.</p>
+<p class="hint" id="roggenFootnote" style="text-align:center; margin-top:10px; padding-inline:10px;">Enthält nicht deinen Sauerteigstarter aus dem Glas. Mehl-Tipp: Roggenmehl &amp; -schrot von Demeter, Pizzamehl von Caputo (blauer Sack) oder eine deutsche Tipo-00-Alternative.</p>
 
 </div>
 
 <script>
 (function () {
   "use strict";
+
+  // ============================================================
+  // i18n (Deutsch / Englisch)
+  // ============================================================
+  var NBSP = "\u00A0";
+
+  var TEXT_I18N = {
+    headerEyebrow: ["Hausgemacht · selbst gerechnet", "Homemade" + NBSP + "· self-calculated"],
+    headerTitle: ["Teig Rechner", "Dough Calculator"],
+    tabPizzaLabel: ["Pizza", "Pizza"],
+    tabBreadLabel: ["Weizenbrot", "Wheat Bread"],
+    tabRoggenLabel: ["Roggenbrot", "Rye Bread"],
+
+    pizzaEyebrow: ["Biga · 50" + NBSP + "% Vorteig · reduzierter Trieb", "Biga · 50" + NBSP + "% preferment · reduced yeast"],
+    pizzaIntro: ["Skaliert Mehl, Wasser, Hefe und Salz auf deine Pizzenanzahl, Teiglingsgröße und Mehlsorte um.", "Scales flour, water, yeast and salt to your pizza count, dough ball size and flour type."],
+    totalDoughLabel1: ["Gesamtteig", "Total dough"],
+    hydrationStatLabel1: ["Hydration", "Hydration"],
+    pizzaPiecesLabel: ["Teiglinge", "Dough balls"],
+    settingsTitle1: ["Einstellungen", "Settings"],
+    pizzaCountLabel: ["Anzahl Pizzen", "Number of pizzas"],
+    pizzaWeightLabel: ["Gewicht pro Teigling", "Weight per dough ball"],
+    proteinLabel: ["Protein-Gehalt Mehl", "Flour protein content"],
+    hydrationFieldLabel: ["Hydration (Wassergehalt)", "Hydration (water content)"],
+    prepTitle1: ["Zubereitung", "Method"],
+    bigaStepTitle: ["Biga (Vorteig)", "Biga (preferment)"],
+    bigaStepTiming: ["Am Vortag ansetzen und zugedeckt reifen lassen", "Mix the day before and let rise, covered"],
+    instructionsLabel1: ["Rezept / Anleitung", "Recipe / Instructions"],
+    bigaStep1: ["Frischhefe im kalten Wasser auflösen, bis keine Klümpchen mehr zu sehen sind.", "Dissolve fresh yeast in the cold water until no lumps remain."],
+    bigaStep2: ["Mehl in eine luftdichte Box geben und die Hefe-Wasser-Mischung dazugießen.", "Put the flour in an airtight container and pour in the yeast-water mixture."],
+    bigaStep3: ["Deckel schließen und kräftig schütteln, bis grobe, unregelmäßige Teigstücke entstehen – nicht verkneten, die Biga bleibt bewusst klumpig.", "Close the lid and shake vigorously until rough, uneven lumps of dough form – don't knead; the biga is meant to stay lumpy."],
+    bigaStep4: ["Mehlreste vom Deckel und Rand nach innen abstreifen, dann nochmal kurz schütteln, bis kein trockenes Mehl mehr übrig ist.", "Scrape any flour stuck to the lid and sides back in, then shake briefly again until no dry flour remains."],
+    bigaStep5: ["Fest verschlossen 12–18 Std. bei Raumtemperatur reifen lassen.", "Seal tightly and let rise at room temperature for 12–18 hours."],
+    bigaFlourLabel: ["Pizzamehl", "Pizza flour"],
+    bigaWaterLabel: ["Wasser, kalt", "Water, cold"],
+    freshYeastLabel1: ["Frischhefe", "Fresh yeast"],
+    sumBigaLabel: ["Summe Biga", "Biga total"],
+    mainStepTitle1: ["Hauptteig", "Main dough"],
+    mainStepTiming: ["Am Backtag mit der gereiften Biga verkneten", "Knead with the risen biga on baking day"],
+    instructionsLabel2: ["Rezept / Anleitung", "Recipe / Instructions"],
+    mainStep1: ["Ca. 2 Std. vor dem Kneten die abgewogene Wassermenge in den Gefrierschrank stellen, bis sie eiskalt ist (nicht komplett gefrieren lassen).", "About 2 hours before kneading, put the measured water in the freezer until ice-cold (don't let it freeze solid)."],
+    mainStep2: ["Biga, Mehl und das eiskalte Wasser in die Knetschüssel geben und auf niedriger Stufe vermischen, bis kein trockenes Mehl mehr sichtbar ist.", "Put the biga, flour and ice-cold water in the mixing bowl and mix on low speed until no dry flour is visible."],
+    mainStep3: ["Insgesamt 10–12 Minuten kneten. Nach den ersten 5 Minuten das Salz einrieseln lassen, dann auf gleicher Stufe weiterkneten.", "Knead for 10–12 minutes total. After the first 5 minutes, add the salt gradually, then keep kneading at the same speed."],
+    mainStep4: ["Teigtemperatur im Blick behalten – sie sollte 23 °C nicht übersteigen. Wird der Teig zu warm, die Maschine eine Stufe niedriger stellen.", "Keep an eye on the dough temperature – it shouldn't exceed 23 °C (73 °F). If it gets too warm, lower the mixer speed."],
+    mainStep5: ["Fertig gekneteten Teig aus der Schüssel nehmen und luftdicht abgedeckt 15 Minuten ruhen lassen.", "Take the kneaded dough out of the bowl and let it rest, covered airtight, for 15 minutes."],
+    mainStep6: ["Teig in Portionen teilen und zu glatten Bällen schleifen.", "Divide the dough into portions and shape into smooth balls."],
+    mainStep7: ["Bälle abgedeckt 3 Std. bei Raumtemperatur gehen lassen, bis sie sichtbar aufgegangen sind.", "Let the balls rise, covered, at room temperature for 3 hours, until visibly puffed up."],
+    extraTitle: ["Zusätzliche Pizzen ohne Vorteig", "Extra pizzas without preferment"],
+    extraCountLabel: ["Zusätzliche Pizzen", "Extra pizzas"],
+    extraHint: ["Für Pizzen, die du kurzfristig ergänzt, wenn die Biga schon reift. Mehl und Wasser werden oben direkt mit eingerechnet – ohne zusätzliche Hefe.", "For pizzas you add at short notice once the biga is already rising. Flour and water above already include them – without extra yeast."],
+    mainFlourLabel: ["Pizzamehl", "Pizza flour"],
+    mainWaterLabel: ["Wasser, eiskalt", "Water, ice-cold"],
+    mainSaltLabel: ["Salz", "Salt"],
+    sumMainLabel1: ["Summe Hauptteig", "Main dough total"],
+    shoppingTitle1: ["Gesamtteig", "Total dough"],
+    totalWaterLabel1: ["Wasser", "Water"],
+    totalYeastLabel: ["Frischhefe", "Fresh yeast"],
+    totalSaltLabel1: ["Salz", "Salt"],
+    pizzaFootnote: ["Enthält 2" + NBSP + "% Verarbeitungspuffer. Wasseraufnahme wird aus dem Protein-Gehalt geschätzt (Faustregel) und lässt sich manuell übersteuern.", "Includes a 2% processing buffer. Water absorption is estimated from protein content (rule of thumb) and can be overridden manually."],
+
+    breadEyebrow: ["Roggen-Vorteig · Tag 1–3", "Rye preferment · Day 1–3"],
+    breadIntro: ["Skaliert Mehl, Wasser, Salz und Backmalz auf deine Brotanzahl und das gewünschte Gewicht pro Brot um.", "Scales flour, water, salt and malt to your loaf count and desired weight per loaf."],
+    settingsTitle2: ["Einstellungen", "Settings"],
+    breadCountLabel: ["Anzahl Brote", "Number of loaves"],
+    breadWeightLabel: ["Gewicht pro Brot", "Weight per loaf"],
+    totalDoughLabel2: ["Gesamtteig", "Total dough"],
+    hydrationStatLabel2: ["Hydration", "Hydration"],
+    loavesStatLabel1: ["Brote", "Loaves"],
+    prepTitle2: ["Zubereitung", "Method"],
+    breadStep1Title: ["Vorteig", "Preferment"],
+    breadStep1Timing: ["Tag 1, ca. 12 Std. vor dem Hauptteig ansetzen (z. B. abends)", "Day 1, mix about 12 hours before the main dough (e.g. in the evening)"],
+    instructionsLabel3: ["Rezept / Anleitung", "Recipe / Instructions"],
+    breadPre1: ["Roggenvollkornmehl und Wasser in einer Schüssel gut vermischen.", "Mix the rye wholemeal flour and water well in a bowl."],
+    breadPre2: ["Deinen gesamten Sauerteigstarter aus dem Glas dazugeben – am einfachsten etwas vom abgewogenen Wasser ins Glas geben, kurz schütteln und dazugießen, so bekommst du ihn restlos heraus, ohne ihn zu berühren.", "Add your entire sourdough starter from the jar – easiest by pouring a little of the measured water into the jar, giving it a swirl and pouring it in; that way you get it all out without touching it."],
+    breadPre3: ["Mit einem sauberen Tuch abdecken und an einem warmen Ort ca. 12 Std. reifen lassen.", "Cover with a clean cloth and let rise in a warm spot for about 12 hours."],
+    ryeFlourLabel1: ["Roggenvollkornmehl", "Rye wholemeal flour"],
+    waterLabel1: ["Wasser", "Water"],
+    starterLabel1: ["Sauerteigstarter", "Sourdough starter"],
+    starterNote1: ["gesamter Inhalt aus dem Glas", "entire contents of the jar"],
+    sumPrefermentLabel: ["Summe Vorteig (zzgl. Starter)", "Preferment total (plus starter)"],
+    mainStepTitle2: ["Hauptteig", "Main dough"],
+    breadStep2Timing: ["Tag 2, morgens mit dem gereiften Vorteig verkneten", "Day 2, knead in the morning with the risen preferment"],
+    instructionsLabel4: ["Rezept / Anleitung", "Recipe / Instructions"],
+    breadMain1: ["Wasser, den fertigen Vorteig sowie Pizzamehl/Semola und Weizenmehl/Kartoffeln in eine große Schüssel geben.", "Put the water, the finished preferment, the pizza flour/semolina and the wheat flour/potatoes into a large bowl."],
+    breadMain2: ["Vorteig dabei nicht mit den Fingern berühren – Löffel oder Spatel verwenden, um Schimmelbildung zu vermeiden. Ca. 50–70 g Vorteig für den nächsten Ansatz zurückbehalten und kühl lagern.", "Don't touch the preferment with your fingers – use a spoon or spatula to avoid introducing mold. Keep back about 50–70 g of preferment for your next batch and store it in the fridge."],
+    breadMain3: ["Backmalz und Salz dazugeben, alles gut vermengen.", "Add the malt and salt and mix everything well."],
+    breadMain4: ["Mit einem Tuch abdecken, 3–4 Std. bei Raumtemperatur gehen lassen, dann in geölte Backformen füllen.", "Cover with a cloth, let rise at room temperature for 3–4 hours, then transfer into oiled baking tins."],
+    breadMain5: ["Alternativ: Teig direkt in geölte Formen füllen und unabgedeckt über Nacht im Kühlschrank reifen lassen.", "Alternatively: fill the dough straight into oiled tins and let it rise uncovered overnight in the fridge."],
+    flourVariantsTitle: ["Mehl-Varianten", "Flour variants"],
+    semolaShareLabel: ["Semola-Anteil (ersetzt Pizzamehl)", "Semolina share (replaces pizza flour)"],
+    potatoShareLabel: ["Kartoffel-Anteil (ersetzt Weizenmehl)", "Potato share (replaces wheat flour)"],
+    flourVariantsHint: ["Pizzamehl lässt sich zu bis zu 50" + NBSP + "% mit Semola (feiner Hartweizengrieß) ersetzen – ergibt eine besonders gute Kruste. Weizenmehl lässt sich teilweise durch gequetschte, gekochte Kartoffeln ersetzen.", "Up to 50% of the pizza flour can be replaced with semolina (fine durum wheat) – gives an especially good crust. Wheat flour can be partly replaced with mashed, cooked potatoes."],
+    mainWaterLabel2: ["Wasser, eiskalt", "Water, ice-cold"],
+    pizzaFlour00Label1: ["Pizzamehl Typ 00", "Type 00 pizza flour"],
+    semolaLabel1: ["Semola", "Semolina"],
+    wheatFlour550Label1: ["Weizenmehl Typ 550", "Type 550 wheat flour"],
+    potatoesLabel1: ["Kartoffeln, gequetscht", "Potatoes, mashed"],
+    maltLabel1: ["Backmalz", "Malt"],
+    saltLabel1: ["Salz", "Salt"],
+    sumMainLabel2: ["Summe Hauptteig", "Main dough total"],
+    bakeStepTitle1: ["Backen", "Baking"],
+    breadStep3Timing: ["Tag 3, morgens", "Day 3, in the morning"],
+    instructionsLabel5: ["Rezept / Anleitung", "Recipe / Instructions"],
+    breadBake1: ["Ofen auf 230 °C Umluft vorheizen, eine große Schale Wasser mit in den Ofen stellen – sorgt für Luftfeuchtigkeit, eine schöne Kruste und verhindert trockene Flecken.", "Preheat the oven to 230 °C (445 °F) fan, placing a large bowl of water inside – this adds humidity, gives a nice crust and prevents dry patches."],
+    breadBake2: ["Warten, bis Ofen und Wasser richtig heiß sind. Brote 30 Minuten in der Form auf mittlerer Schiene backen.", "Wait until the oven and the water are properly hot. Bake the loaves in their tins on the middle rack for 30 minutes."],
+    breadBake3: ["Brote aus der Form nehmen, Wasserschale entfernen, weitere 20–30 Minuten ohne Form fertig backen.", "Take the loaves out of the tins, remove the water bowl, and bake for another 20–30 minutes without the tins."],
+    breadBake4: ["Für die letzten 30 Minuten die Temperatur etwas reduzieren, damit die Brote nicht zu dunkel werden.", "Lower the temperature a little for the last 30 minutes so the loaves don't get too dark."],
+    shoppingTitle2: ["Gesamtteig", "Total dough"],
+    ryeFlourLabel2: ["Roggenvollkornmehl", "Rye wholemeal flour"],
+    pizzaFlour00Label2: ["Pizzamehl Typ 00", "Type 00 pizza flour"],
+    semolaLabel2: ["Semola", "Semolina"],
+    wheatFlour550Label2: ["Weizenmehl Typ 550", "Type 550 wheat flour"],
+    potatoesLabel2: ["Kartoffeln, gequetscht", "Potatoes, mashed"],
+    waterLabel2: ["Wasser", "Water"],
+    maltLabel2: ["Backmalz", "Malt"],
+    saltLabel2: ["Salz", "Salt"],
+    breadFootnote: ["Enthält weder deinen Sauerteigstarter aus dem Glas noch die ca. 50–70" + NBSP + "g, die du für den nächsten Ansatz zurückbehältst – beides ist keine zugekaufte Zutat.", "Doesn't include your sourdough starter from the jar or the roughly 50–70 g you keep back for your next batch – neither is a purchased ingredient."],
+
+    roggenEyebrow: ["Engelmann'scher Flachlaib · EFL#1", "Engelmann's Flat Loaf · EFL#1"],
+    roggenIntro: ["Sauerteig + Brühstück aus Roggenschrot, mit Pizzamehl zum Flachlaib verknetet. Skaliert auf deine Laibanzahl und das gewünschte Gewicht pro Laib.", "Sourdough + a scalded rye-grit soaker, kneaded with pizza flour into a flat loaf. Scales to your loaf count and desired weight per loaf."],
+    settingsTitle3: ["Einstellungen", "Settings"],
+    loafCountLabel: ["Anzahl Laibe", "Number of loaves"],
+    weightPerLoafLabel: ["Gewicht pro Laib", "Weight per loaf"],
+    totalDoughLabel3: ["Gesamtteig", "Total dough"],
+    hydrationStatLabel3: ["Hydration", "Hydration"],
+    loavesStatLabel2: ["Laibe", "Loaves"],
+    prepTitle3: ["Zubereitung", "Method"],
+    sauerteigStepTitle: ["Sauerteig", "Sourdough"],
+    roggenStep1Timing: ["Mind. 12 Std. vorher ansetzen, ideal 26–28 °C", "Start at least 12 hours ahead, ideally at 26–28 °C (79–82 °F)"],
+    instructionsLabel6: ["Rezept / Anleitung", "Recipe / Instructions"],
+    roggenPre1: ["Roggenvollkornmehl, warmes Wasser (max. 50 °C) und Sauerteigstarter in einer Schüssel vermischen, bis keine Mehlnester mehr sichtbar sind.", "Mix the rye wholemeal flour, warm water (max. 50 °C / 122 °F) and sourdough starter in a bowl until no dry pockets of flour remain."],
+    roggenPre2: ["Mit einem Deckel mit kleinem Loch verschließen und mindestens 12 Std. an einem warmen Ort (ideal 26–28 °C) versauern lassen. Der Ansatz kann je nach Aktivität bis zum Deckel aufsteigen.", "Close with a lid that has a small hole and let it sour for at least 12 hours in a warm spot (ideally 26–28 °C). Depending on activity, the mixture can rise right up to the lid."],
+    roggenPre3: ["Fertig ist der Sauerteig, wenn er schön porig geworden ist und säuerlich riecht – je länger er versauert, desto flüssiger und säuerlicher wird er.", "The sourdough is ready once it's nicely porous and smells tangy – the longer it sours, the runnier and tangier it gets."],
+    ryeFlourLabel3: ["Roggenvollkornmehl", "Rye wholemeal flour"],
+    warmWaterLabel: ["Wasser, warm (≤50" + NBSP + "°C)", "Water, warm (≤50°C/122°F)"],
+    starterLabel2: ["Sauerteigstarter", "Sourdough starter"],
+    starterNote2: ["aktiver Starter aus dem Glas", "active starter from the jar"],
+    sumSourdoughLabel: ["Summe Sauerteig (zzgl. Starter)", "Sourdough total (plus starter)"],
+    soakerStepTitle: ["Brühstück", "Scalded soaker"],
+    roggenStep2Timing: ["Am Backtag, ca. 2–3 Std. vor dem Hauptteig", "On baking day, about 2–3 hours before the main dough"],
+    instructionsLabel7: ["Rezept / Anleitung", "Recipe / Instructions"],
+    roggenBrueh1: ["Roggenschrot (grob gemahlen, z." + NBSP + "B. gröbste Stufe der Getreidemühle) mit kochendem Wasser in einer Schüssel übergießen.", "Pour boiling water over the coarse rye grits (e.g. the coarsest setting on a grain mill) in a bowl."],
+    roggenBrueh2: ["Mit einem Deckel abdecken und ca. 2–3 Std. quellen und abkühlen lassen.", "Cover with a lid and let it swell and cool for about 2–3 hours."],
+    bruehWasserTitle: ["Brühstück-Wassermenge", "Soaker water amount"],
+    waterShareLabel: ["Wasseranteil", "Water share"],
+    bruehWasserHint: ["Original-Rezept: 400–600" + NBSP + "g Wasser auf 400" + NBSP + "g Roggenschrot (= 100–150" + NBSP + "%). Mehr Wasser ergibt ein weicheres Brot.", "Original recipe: 400–600 g water per 400 g rye grits (= 100–150%). More water gives a softer bread."],
+    ryeGritsLabel1: ["Roggenschrot, grob", "Rye grits, coarse"],
+    boilingWaterLabel: ["Wasser, kochend", "Water, boiling"],
+    sumSoakerLabel: ["Summe Brühstück", "Soaker total"],
+    mainStepTitle3: ["Hauptteig", "Main dough"],
+    roggenStep3Timing: ["Am Backtag, mit Sauerteig und Brühstück verkneten", "On baking day, knead together with the sourdough and soaker"],
+    instructionsLabel8: ["Rezept / Anleitung", "Recipe / Instructions"],
+    roggenMain1: ["Das abgekühlte Brühstück mit dem fertigen Sauerteig vermischen.", "Mix the cooled soaker with the finished sourdough."],
+    roggenMain2: ["Pizza-Weizenmehl, Brotgewürz, Salz und Backmalz (und ggf. Hefe) dazugeben.", "Add the pizza wheat flour, bread spice, salt and malt (and yeast if using)."],
+    roggenMain3: ["5–10 Minuten mit der Küchenmaschine (Knethaken) verkneten.", "Knead for 5–10 minutes with a stand mixer (dough hook)."],
+    roggenMain4: ["Teig in gleich große Portionen teilen und in bemehlte Gärkörbchen geben (ca. halbvoll).", "Divide the dough into equal portions and place into floured proofing baskets (about half full)."],
+    roggenMain5: ["Mit einem Küchenhandtuch abgedeckt an einem warmen Ort (ideal 26" + NBSP + "°C) gehen lassen, bis der Teig am oberen Rand der Gärkörbchen angekommen ist (oder leicht darüber).", "Cover with a kitchen towel and let rise in a warm spot (ideally 26°C/79°F) until the dough reaches the rim of the baskets (or just above)."],
+    maltYeastTitle: ["Backmalz & Hefe", "Malt & yeast"],
+    maltSliderLabel: ["Backmalz", "Malt"],
+    extraYeastOptLabel: ["Zusätzliche Hefe (optional)", "Extra yeast (optional)"],
+    maltYeastHint: ["Mengen bezogen auf 2 Laibe à ca. 1218" + NBSP + "g, skalieren mit deiner Laibanzahl mit. Hefe ist laut Rezept optional (\"ggf.\") – beschleunigt die Gare, meist nicht nötig.", "Amounts are based on 2 loaves of about 1218 g each and scale with your loaf count. Yeast is optional in the recipe (\"if needed\") – it speeds up proofing but usually isn't necessary."],
+    pizzaWheat00Label1: ["Pizza-Weizenmehl Tipo 00", "Tipo 00 pizza wheat flour"],
+    breadSpiceLabel1: ["Brotgewürz", "Bread spice"],
+    saltLabel3: ["Salz", "Salt"],
+    maltLabel3: ["Backmalz", "Malt"],
+    yeastLabel1: ["Hefe", "Yeast"],
+    sumMainIngredientsLabel: ["Summe Hauptteig-Zutaten", "Main dough ingredients total"],
+    bakeStepTitle2: ["Backen", "Baking"],
+    roggenStep4Timing: ["Dampf-Backofen, gestufte Feuchtigkeit", "Steam oven, staged humidity"],
+    instructionsLabel9: ["Rezept / Anleitung", "Recipe / Instructions"],
+    roggenBake1: ["Ofen auf 230" + NBSP + "°C mit 100" + NBSP + "% Feuchtigkeit vorheizen.", "Preheat the oven to 230°C (445°F) with 100% humidity."],
+    roggenBake2: ["Teig vorsichtig aus den Gärkörbchen auf ein mit Dauerbackfolie belegtes Rost stürzen und in den Ofen schieben.", "Carefully tip the dough out of the proofing baskets onto a rack lined with reusable baking parchment and slide it into the oven."],
+    roggenBake3: ["20 Minuten bei 230" + NBSP + "°C und 100" + NBSP + "% Feuchtigkeit backen.", "Bake for 20 minutes at 230°C (445°F) and 100% humidity."],
+    roggenBake4: ["20 Minuten bei 230" + NBSP + "°C und 60" + NBSP + "% Feuchtigkeit backen.", "Bake for 20 minutes at 230°C (445°F) and 60% humidity."],
+    roggenBake5: ["20 Minuten bei 230" + NBSP + "°C und 30" + NBSP + "% Feuchtigkeit backen – je nach gewünschter Krustenfestigkeit ggf. anpassen.", "Bake for 20 minutes at 230°C (445°F) and 30% humidity – adjust if needed depending on how firm you want the crust."],
+    shoppingTitle3: ["Gesamtteig", "Total dough"],
+    ryeFlourLabel4: ["Roggenvollkornmehl", "Rye wholemeal flour"],
+    ryeGritsLabel2: ["Roggenschrot, grob", "Rye grits, coarse"],
+    pizzaWheat00Label2: ["Pizza-Weizenmehl Tipo 00", "Tipo 00 pizza wheat flour"],
+    waterLabel3: ["Wasser", "Water"],
+    breadSpiceLabel2: ["Brotgewürz", "Bread spice"],
+    saltLabel4: ["Salz", "Salt"],
+    maltLabel4: ["Backmalz", "Malt"],
+    yeastLabel2: ["Hefe", "Yeast"],
+    roggenFootnote: ["Enthält nicht deinen Sauerteigstarter aus dem Glas. Mehl-Tipp: Roggenmehl & -schrot von Demeter, Pizzamehl von Caputo (blauer Sack) oder eine deutsche Tipo-00-Alternative.", "Doesn't include your sourdough starter from the jar. Flour tip: rye flour & grits from Demeter, pizza flour from Caputo (blue bag) or a German Tipo 00 alternative."]
+  };
+
+  var ARIA_I18N = {
+    pizzaMinus: ["Weniger Pizzen", "Fewer pizzas"],
+    pizzaPlus: ["Mehr Pizzen", "More pizzas"],
+    weightMinus: ["Weniger Gramm", "Less weight"],
+    weightPlus: ["Mehr Gramm", "More weight"],
+    hydrationReset: ["Auf Empfehlung zurücksetzen", "Reset to recommendation"],
+    extraMinus: ["Weniger zusätzliche Pizzen", "Fewer extra pizzas"],
+    extraPlus: ["Mehr zusätzliche Pizzen", "More extra pizzas"],
+    breadCountMinus: ["Weniger Brote", "Fewer loaves"],
+    breadCountPlus: ["Mehr Brote", "More loaves"],
+    breadWeightMinus: ["Weniger Gramm", "Less weight"],
+    breadWeightPlus: ["Mehr Gramm", "More weight"],
+    roggenCountMinus: ["Weniger Laibe", "Fewer loaves"],
+    roggenCountPlus: ["Mehr Laibe", "More loaves"],
+    roggenWeightMinus: ["Weniger Gramm", "Less weight"],
+    roggenWeightPlus: ["Mehr Gramm", "More weight"]
+  };
+
+  var TEMPLATE_I18N = {
+    hydrationHintAuto: ["Automatisch aus Protein-Gehalt berechnet – zum manuellen Anpassen einfach ziehen.", "Calculated automatically from protein content – drag to adjust manually."],
+    hydrationHintManual: ["Formel-Empfehlung bei {p} Protein: {r}", "Formula recommendation at {p} protein: {r}"],
+    extraBadge: ["inkl. {n} zusätzliche Teiglinge", "incl. {n} extra dough balls"],
+    extraYeastWarning: ["Bei {n} zusätzlichen Teiglingen reift der Teig ohne Vorteig spürbar langsamer – eventuell etwas frische Hefe mit einkneten.", "With {n} extra dough balls, the preferment-free dough rises noticeably slower – consider kneading in a little fresh yeast."]
+  };
+
+  var currentLang = "de";
+  try { currentLang = localStorage.getItem("teigRechnerLang") || "de"; } catch (e) { /* ignore */ }
+  if (currentLang !== "de" && currentLang !== "en") currentLang = "de";
+
+  function langIdx() { return currentLang === "en" ? 1 : 0; }
+
+  function T(key, vars) {
+    var entry = TEMPLATE_I18N[key];
+    var str = entry ? entry[langIdx()] : key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        str = str.replace("{" + k + "}", vars[k]);
+      });
+    }
+    return str;
+  }
+
+  function applyStaticI18n() {
+    Object.keys(TEXT_I18N).forEach(function (id) {
+      var elx = document.getElementById(id);
+      if (elx) elx.textContent = TEXT_I18N[id][langIdx()];
+    });
+    Object.keys(ARIA_I18N).forEach(function (id) {
+      var elx = document.getElementById(id);
+      if (elx) elx.setAttribute("aria-label", ARIA_I18N[id][langIdx()]);
+    });
+    document.documentElement.lang = currentLang;
+    document.title = currentLang === "en" ? "Dough Calculator" : "Teig Rechner";
+  }
 
   var DEFAULTS = {
     pizzaCount: 9,
@@ -1180,14 +1464,15 @@
     };
   }
 
+  function locale() { return currentLang === "en" ? "en-US" : "de-DE"; }
   function fmtG(n) {
-    return n.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " g";
+    return n.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " g";
   }
   function fmtG0(n) {
-    return Math.round(n).toLocaleString("de-DE") + " g";
+    return Math.round(n).toLocaleString(locale()) + " g";
   }
   function fmtPct(n) {
-    return n.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
+    return n.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
   }
 
   var el = {};
@@ -1222,9 +1507,9 @@
     el.hydrationReset.hidden = !state.hydrationManual;
     if (state.hydrationManual) {
       var rec = recommendedHydration(state.proteinPercent) * 100;
-      el.hydrationHint.textContent = "Formel-Empfehlung bei " + fmtPct(state.proteinPercent) + " Protein: " + fmtPct(rec);
+      el.hydrationHint.textContent = T("hydrationHintManual", { p: fmtPct(state.proteinPercent), r: fmtPct(rec) });
     } else {
-      el.hydrationHint.textContent = "Automatisch aus Protein-Gehalt berechnet – zum manuellen Anpassen einfach ziehen.";
+      el.hydrationHint.textContent = T("hydrationHintAuto");
     }
 
     el.heroTotal.innerHTML = fmtG0(r.totalDough).replace(" g", "") + "<span>g</span>";
@@ -1244,14 +1529,14 @@
     var hasExtra = state.extraPizzaCount > 0;
     if (hasExtra) {
       el.mainExtraBadge.hidden = false;
-      el.mainExtraBadge.textContent = "inkl. " + state.extraPizzaCount + " zusätzliche Teiglinge";
+      el.mainExtraBadge.textContent = T("extraBadge", { n: state.extraPizzaCount });
     } else {
       el.mainExtraBadge.hidden = true;
     }
 
     if (state.extraPizzaCount >= CONST.extraDoughYeastHintThreshold) {
       el.extraYeastHint.hidden = false;
-      el.extraYeastHint.textContent = "Bei " + state.extraPizzaCount + " zusätzlichen Teiglingen reift der Teig ohne Vorteig spürbar langsamer – eventuell etwas frische Hefe mit einkneten.";
+      el.extraYeastHint.textContent = T("extraYeastWarning", { n: state.extraPizzaCount });
     } else {
       el.extraYeastHint.hidden = true;
     }
@@ -1689,6 +1974,29 @@
   try { savedTab = localStorage.getItem("teigRechnerActiveTab") || "pizza"; } catch (e) { /* ignore */ }
   if (!panels[savedTab]) savedTab = "pizza";
   setActiveTab(savedTab);
+
+  // ============================================================
+  // Sprachumschalter
+  // ============================================================
+
+  var langDeBtn = document.getElementById("langDeBtn");
+  var langEnBtn = document.getElementById("langEnBtn");
+
+  function setLanguage(lang) {
+    currentLang = (lang === "en") ? "en" : "de";
+    try { localStorage.setItem("teigRechnerLang", currentLang); } catch (e) { /* ignore */ }
+    langDeBtn.setAttribute("aria-pressed", currentLang === "de" ? "true" : "false");
+    langEnBtn.setAttribute("aria-pressed", currentLang === "en" ? "true" : "false");
+    applyStaticI18n();
+    render();
+    renderBread();
+    renderRoggen();
+  }
+
+  langDeBtn.addEventListener("click", function () { setLanguage("de"); });
+  langEnBtn.addEventListener("click", function () { setLanguage("en"); });
+
+  setLanguage(currentLang);
 })();
 </script>
 
